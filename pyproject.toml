@@ -4,15 +4,24 @@ version = "0.1.0"
 description = ""
 authors = [{ name = "kirillhoroshilov", email = "altair.al-jabavi@yandex.ru" }]
 readme = "README.md"
-requires-python = ">=3.12"
-dependencies = ["jsonschema (>=4.26.0,<5.0.0)"]
+requires-python = ">=3.12,<3.15"
+dependencies = ["jsonschema (>=4.26.0,<5.0.0)", "pywinauto (>=0.6.9,<0.7.0)"]
 
 [tool.poetry]
 packages = [{ include = "click_button_daemon", from = "src" }]
 
+[tool.poetry.requires-plugins]
+poetry-pyinstaller-plugin = { version = ">=2.0.0,<3.0.0", extras = ["plugin"] }
+
 [tool.poetry.scripts]
 dev = "click_button_daemon:main"
+
+[tool.poetry-pyinstaller-plugin.targets]
+click_button_daemon = { source = "src/click_button_daemon/main.py", type = "onefile", bundle = false }
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = ["pyinstaller (>=6.18.0,<7.0.0)"]
